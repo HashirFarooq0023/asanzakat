@@ -6,9 +6,11 @@ import {
   getReminderPair,
 } from "@/data/islamicReminders";
 import { getDailyReminderIndex } from "@/lib/dateUtils";
+import { useLanguage } from "./LanguageProvider";
 
 export default function DailyReminder() {
   const [index, setIndex] = useState<number>(0);
+  const { t } = useLanguage();
 
   useEffect(() => {
     setIndex(getDailyReminderIndex(QURAN_REMINDERS.length, new Date()));
@@ -30,7 +32,7 @@ export default function DailyReminder() {
       >
         <div className="flex items-center justify-between gap-2 mb-4">
           <span className="text-xs uppercase tracking-wider font-semibold text-[#0F5132]">
-            Quran Verse of the Day
+            {t.quranTitle}
           </span>
           <span className="text-xs font-medium text-[#78716C]">
             {quran.surah} ({quran.verseNumber})
@@ -61,7 +63,7 @@ export default function DailyReminder() {
       >
         <div className="flex items-center justify-between gap-2 mb-3">
           <span className="text-xs uppercase tracking-wider font-semibold text-[#B08D57]">
-            Hadith of the Day
+            {t.hadithTitle}
           </span>
           <span className="text-xs font-medium text-[#78716C]">
             {hadith.reference}
@@ -83,7 +85,7 @@ export default function DailyReminder() {
             onClick={handleNext}
             className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg border border-[#E6E1D6] bg-[#FAF8F5] text-sm font-medium text-[#0F5132] hover:bg-[#E6E1D6]/40 transition-colors cursor-pointer"
           >
-            Read Another Verse &amp; Hadith
+            {t.anotherReminderBtn}
           </button>
         </div>
       </section>

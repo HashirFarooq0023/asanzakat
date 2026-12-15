@@ -22,8 +22,10 @@ import DebtInputs from "@/components/DebtInputs";
 import GuidedCalculator from "@/components/GuidedCalculator";
 import ZakatSummary from "@/components/ZakatSummary";
 import PrintSummary from "@/components/PrintSummary";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function CalculatorPage() {
+  const { t } = useLanguage();
   const [state, setState] = useState<ZakatCalculatorState>(() =>
     createDefaultCalculatorState()
   );
@@ -148,11 +150,10 @@ export default function CalculatorPage() {
             AsanZakat Calculator
           </p>
           <h1 className="text-2xl sm:text-3xl font-bold text-[#1C1917] mt-1">
-            Calculate Your Yearly Zakat
+            {t.calcPageTitle}
           </h1>
           <p className="text-sm text-[#78716C] mt-1">
-            Your progress is saved automatically on this device. Switch modes
-            anytime without losing any entries.
+            {t.calcPageSubtitle}
           </p>
         </div>
 

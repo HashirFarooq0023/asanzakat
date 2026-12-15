@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { getTodayDates, type FormattedDates } from "@/lib/dateUtils";
+import { useLanguage } from "./LanguageProvider";
 
 export default function DateBanner() {
   const [dates, setDates] = useState<FormattedDates | null>(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     setDates(getTodayDates(new Date()));
@@ -18,7 +20,7 @@ export default function DateBanner() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <p className="text-xs uppercase tracking-wider font-semibold text-[#B08D57]">
-            Today&apos;s Date
+            {t.todaysDate}
           </p>
           {dates ? (
             <>
