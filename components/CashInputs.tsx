@@ -355,17 +355,18 @@ export default function CashInputs({
         )}
       </div>
 
-      {/* Money Given to Others (Loans Receivable) */}
+      {/* Money Given to Others (Money People Owe You) */}
       <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E1D6] space-y-3">
         <div>
           <label
             htmlFor="loans-given"
             className="block text-sm font-semibold text-[#1C1917]"
           >
-            Money Given to Others (Loans Receivable in PKR)
+            Money People Owe You (PKR)
           </label>
           <p className="text-xs text-[#78716C] mt-0.5">
-            Money you lent to relatives, friends, or business contacts.
+            Money you lent to relatives, friends, or customers that you expect
+            to get back.
           </p>
         </div>
 

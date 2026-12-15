@@ -44,8 +44,10 @@ export default function GuidedCalculator({
         <p className="text-xs text-[#78716C] mt-2">{active.description}</p>
       </div>
 
-      {/* Active Step Content */}
-      <div>{active.content}</div>
+      {/* Active Step Content with smooth step transition */}
+      <div key={safeStep} className="animate-fade-up">
+        {active.content}
+      </div>
 
       {/* Navigation Buttons */}
       <div className="flex items-center justify-between gap-3 pt-2">

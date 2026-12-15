@@ -103,8 +103,8 @@ export default function NisabSelector({
       {/* Question 3 */}
       <div className="space-y-2">
         <p className="font-semibold text-[#1C1917] text-base">
-          3. Has your qualifying wealth reached the Nisab and completed one
-          Islamic lunar year (Hawl)?
+          3. Have you owned at least the minimum wealth limit (Nisab) for one
+          full Islamic lunar year?
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           {[
@@ -215,11 +215,12 @@ export default function NisabSelector({
       {/* Question 5 — Select Nisab */}
       <div className="space-y-2.5">
         <p className="font-semibold text-[#1C1917] text-base">
-          5. Select Nisab Threshold
+          5. Choose Minimum Wealth Limit (Nisab)
         </p>
         <p className="text-xs text-[#78716C]">
-          The selected Nisab determines the minimum net wealth threshold above
-          which Zakat becomes obligatory.
+          Nisab is the minimum amount of savings, gold, or silver you must own
+          before Zakat becomes obligatory. If your net wealth is below this
+          amount, you do not have to pay Zakat.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

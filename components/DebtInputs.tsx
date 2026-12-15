@@ -37,7 +37,7 @@ export default function DebtInputs({ debts, onChange }: DebtInputsProps) {
 
         <div className="sm:text-right shrink-0 bg-[#FAF8F5] border border-[#E6E1D6] rounded-lg px-3.5 py-2">
           <span className="block text-xs text-[#78716C]">
-            Eligible Deductions
+            Bills &amp; Loans Deducted
           </span>
           <span className="text-lg font-bold text-[#1C1917]">
             {formatPKR(totalDebts)}

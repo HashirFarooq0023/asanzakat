@@ -193,7 +193,7 @@ export default function PrintSummary({
 
           <div className="flex items-center justify-between gap-4 px-4 py-3 text-sm bg-[#FFFFFF]">
             <span className="text-[#78716C]">
-              Nisab Threshold ({state.basicInfo.nisabMethod === "gold" ? "Gold" : "Silver"})
+              Minimum Limit ({state.basicInfo.nisabMethod === "gold" ? "Gold Nisab" : "Silver Nisab"})
             </span>
             <span className="font-semibold text-[#1C1917] shrink-0">
               {formatPKR(result.selectedNisabPKR)}
@@ -201,9 +201,9 @@ export default function PrintSummary({
           </div>
 
           <div className="flex items-center justify-between gap-4 px-4 py-3 text-sm bg-[#FFFFFF]">
-            <span className="text-[#78716C]">Hawl (Lunar Year) Status</span>
+            <span className="text-[#78716C]">Owned for One Full Islamic Year</span>
             <span className="font-semibold text-[#1C1917] shrink-0">
-              {result.meetsHawl ? "Satisfied / Estimated" : "Not Completed"}
+              {result.meetsHawl ? "Yes / Estimated" : "Not Yet Completed"}
             </span>
           </div>
         </div>

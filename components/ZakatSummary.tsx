@@ -32,7 +32,7 @@ export default function ZakatSummary({
 
         <dl className="space-y-2.5 text-sm">
           <div className="flex items-center justify-between gap-2">
-            <dt className="text-[#78716C]">Cash, Bank &amp; Receivables</dt>
+            <dt className="text-[#78716C]">Cash, Bank &amp; Money Owed</dt>
             <dd className="font-semibold text-[#1C1917] whitespace-nowrap shrink-0">
               {formatPKR(result.cashTotal)}
             </dd>
@@ -58,7 +58,7 @@ export default function ZakatSummary({
             </dd>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <dt className="text-[#78716C]">Eligible Debts</dt>
+            <dt className="text-[#78716C]">Bills &amp; Loans Deducted</dt>
             <dd className="font-semibold text-[#78716C] whitespace-nowrap shrink-0">
               − {formatPKR(result.eligibleDebtsTotal)}
             </dd>
