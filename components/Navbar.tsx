@@ -15,7 +15,8 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="no-print sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-sm border-b border-[#E6E1D6]">
+    <header className="no-print sticky top-0 z-40 bg-[#FFFFFF]/90 backdrop-blur-md border-b border-[#E2DACB]">
+      <div className="h-1 w-full bg-gradient-to-r from-[#0F5132] via-[#B08D57] to-[#0F5132]" />
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16">
           {/* Brand */}

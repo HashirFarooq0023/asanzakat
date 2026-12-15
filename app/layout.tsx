@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Amiri } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import AmbientBackdrop from "@/components/AmbientBackdrop";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -40,7 +41,8 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${amiri.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAF8F5] text-[#1C1917]">
+      <body className="min-h-full flex flex-col bg-[#F7F3EB] text-[#1C1917] relative">
+        <AmbientBackdrop />
         <Navbar />
         <main className="flex-1 w-full">{children}</main>
         <Footer />

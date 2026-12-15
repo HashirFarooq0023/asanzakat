@@ -26,7 +26,7 @@ export default function DailyReminder() {
       <section
         key={`q-${quran.id}`}
         aria-label="Quran Verse of the Day"
-        className="editorial-card animate-soft-fade bg-[#FFFFFF] border border-[#E6E1D6] rounded-xl p-5 sm:p-8"
+        className="editorial-card animate-soft-fade bg-[#FFFFFF]/95 backdrop-blur-sm border border-[#E2DACB] border-t-4 border-t-[#0F5132] rounded-xl p-5 sm:p-8 shadow-sm"
       >
         <div className="flex items-center justify-between gap-2 mb-4">
           <span className="text-xs uppercase tracking-wider font-semibold text-[#0F5132]">
@@ -55,8 +55,9 @@ export default function DailyReminder() {
 
       {/* Hadith of the Day */}
       <section
+        key={`h-${hadith.id}`}
         aria-label="Hadith of the Day"
-        className="bg-[#FFFFFF] border border-[#E6E1D6] rounded-xl p-5 sm:p-8"
+        className="editorial-card animate-soft-fade bg-[#FFFFFF]/95 backdrop-blur-sm border border-[#E2DACB] border-t-4 border-t-[#B08D57] rounded-xl p-5 sm:p-8 shadow-sm"
       >
         <div className="flex items-center justify-between gap-2 mb-3">
           <span className="text-xs uppercase tracking-wider font-semibold text-[#B08D57]">

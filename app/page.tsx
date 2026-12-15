@@ -5,23 +5,27 @@ import DailyReminder from "@/components/DailyReminder";
 export default function HomePage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
-      {/* Hero with subtle Islamic geometric lattice */}
-      <section className="animate-fade-up relative overflow-hidden rounded-2xl border border-[#E6E1D6] bg-[#FFFFFF] p-6 sm:p-10 space-y-4">
+      {/* Hero with deep emerald & antique-gold Islamic geometric centerpiece */}
+      <section className="animate-fade-up relative overflow-hidden rounded-2xl border border-[#0F5132] bg-gradient-to-br from-[#0F5132] via-[#0C442A] to-[#08301D] p-6 sm:p-10 space-y-4 text-[#FFFFFF] shadow-lg shadow-[#0F5132]/15">
         <div
           aria-hidden="true"
-          className="islamic-lattice-bg pointer-events-none absolute inset-0 opacity-75"
+          className="islamic-lattice-dark pointer-events-none absolute inset-0 opacity-90"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#B08D57]/25 blur-3xl"
         />
         <div className="relative space-y-4">
           <div className="flex items-center gap-3">
-            <span className="inline-block h-px w-8 bg-[#B08D57]" />
-            <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#0F5132]">
+            <span className="inline-block h-px w-8 bg-[#E5C585]" />
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#E5C585]">
               Bismillahir Rahmanir Rahim
             </p>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#1C1917] tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-bold text-[#FFFFFF] tracking-tight leading-tight">
             Simple, Accurate &amp; Trustworthy Zakat Calculation for Pakistan
           </h1>
-          <p className="text-base sm:text-lg text-[#78716C] max-w-2xl leading-relaxed">
+          <p className="text-base sm:text-lg text-[#E6E1D6] max-w-2xl leading-relaxed">
             Understand your Zakat obligations in plain language and calculate your
             yearly Zakat for cash, bank accounts, gold jewelry (18K–24K in tola
             or grams), silver, committees (BC), prize bonds, business stock, and
@@ -31,13 +35,13 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
             <Link
               href="/calculator"
-              className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-lg bg-[#0F5132] text-[#FFFFFF] font-semibold text-base hover:bg-[#0B3D25] active:scale-[0.99] transition-all text-center shadow-sm"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-lg bg-[#B08D57] text-[#FFFFFF] font-semibold text-base hover:bg-[#9C7A47] active:scale-[0.98] transition-all text-center shadow-md shadow-black/15"
             >
               Calculate My Zakat
             </Link>
             <Link
               href="/laws"
-              className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-lg border border-[#E6E1D6] bg-[#FAF8F5] text-[#1C1917] font-semibold text-base hover:bg-[#FFFFFF] hover:border-[#B08D57] active:scale-[0.99] transition-all text-center"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-lg border border-[#E5C585]/45 bg-[#FFFFFF]/10 text-[#FFFFFF] font-semibold text-base hover:bg-[#FFFFFF]/20 active:scale-[0.98] transition-all text-center backdrop-blur-sm"
             >
               Read Zakat Laws
             </Link>
