@@ -57,7 +57,7 @@ export default function PrintSummary({
     <section
       id="zakat-final-summary"
       aria-label="Final Zakat Summary Sheet"
-      className="print-summary-container bg-[#FFFFFF] border border-[#E6E1D6] rounded-xl p-5 sm:p-8 space-y-6"
+      className="print-summary-container scroll-mt-24 bg-[#FFFFFF] border border-[#E6E1D6] rounded-xl p-5 sm:p-8 space-y-6"
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#E6E1D6] pb-4">

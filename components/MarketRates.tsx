@@ -18,6 +18,7 @@ interface MarketRatesProps {
 export default function MarketRates({ rates, onChange }: MarketRatesProps) {
   const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
 
   const handleGoldGramChange = (val: string) => {
     const synced = syncRatesFromPerGram(sanitizeNonNegativeNumber(val));
@@ -116,6 +117,13 @@ export default function MarketRates({ rates, onChange }: MarketRatesProps) {
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            className="min-h-[42px] px-3.5 py-2 rounded-lg border border-[#0F5132] bg-[#FFFFFF] text-sm font-semibold text-[#0F5132] hover:bg-[#0F5132]/5 transition-colors cursor-pointer"
+          >
+            {expanded ? "Hide Rate Inputs" : "Edit Rates"}
+          </button>
+          <button
+            type="button"
             onClick={handleFetchRates}
             disabled={loading}
             className="min-h-[42px] px-3.5 py-2 rounded-lg border border-[#E6E1D6] bg-[#FAF8F5] text-sm font-medium text-[#0F5132] hover:bg-[#E6E1D6]/40 disabled:opacity-60 transition-colors cursor-pointer"
@@ -134,8 +142,36 @@ export default function MarketRates({ rates, onChange }: MarketRatesProps) {
         </div>
       </div>
 
+      {/* Compact Rate Summary Strip when collapsed */}
+      {!expanded && (
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm bg-[#FAF8F5] border border-[#E6E1D6] rounded-lg px-3.5 py-2.5">
+          <span>
+            <strong className="text-[#1C1917]">24K Gold:</strong>{" "}
+            <span className="text-[#0F5132] font-semibold">
+              PKR {rates.gold24kPerTola.toLocaleString("en-PK")}/tola
+            </span>{" "}
+            <span className="text-[#78716C]">
+              (PKR {rates.gold24kPerGram.toLocaleString("en-PK")}/g)
+            </span>
+          </span>
+          <span>
+            <strong className="text-[#1C1917]">Silver:</strong>{" "}
+            <span className="text-[#0F5132] font-semibold">
+              PKR {rates.silverPerTola.toLocaleString("en-PK")}/tola
+            </span>
+          </span>
+          <span>
+            <strong className="text-[#1C1917]">USD:</strong>{" "}
+            <span className="text-[#1C1917] font-semibold">
+              PKR {rates.usdToPkr}
+            </span>
+          </span>
+        </div>
+      )}
+
       {/* Editable Rate Inputs — mobile-first grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+      {expanded && (
+      <div className="animate-soft-fade grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
         <div>
           <label
             htmlFor="rate-gold-gram"
@@ -231,6 +267,7 @@ export default function MarketRates({ rates, onChange }: MarketRatesProps) {
           />
         </div>
       </div>
+      )}
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#78716C] pt-1">
         <p>
@@ -240,7 +277,9 @@ export default function MarketRates({ rates, onChange }: MarketRatesProps) {
             ? ` · Updated ${new Date(rates.lastUpdated).toLocaleString("en-PK")}`
             : ""}
         </p>
-        <p>1 Tola = 11.6638 Grams (auto-synced)</p>
+        <p className="whitespace-nowrap shrink-0">
+          1 Tola = 11.6638 Grams (auto-synced)
+        </p>
       </div>
 
       {statusMsg && (
